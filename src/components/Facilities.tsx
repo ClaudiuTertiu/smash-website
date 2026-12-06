@@ -26,14 +26,14 @@ export default function Facilities() {
         {facilities.map((f, i) => (
           <FacilityCard key={f.title} index={i} {...f} />
         ))}
-        {/* On large screens the court fills the two grid cells left free by the six cards */}
-        <Reveal
-          delay={facilities.length * staggerDelay}
-          className="relative sm:col-span-2"
-        >
-          <CourtRally className="mx-auto block h-auto w-full max-w-xl lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-14 lg:h-[calc(100%-3.5rem)] lg:max-w-none" />
-        </Reveal>
       </div>
+      {/* Own row under the facility cards, so it is not side-by-side with them on laptop */}
+      <Reveal
+        delay={facilities.length * staggerDelay}
+        className="mt-10 sm:mt-12"
+      >
+        <CourtRally className="mx-auto block h-auto w-full max-w-2xl" />
+      </Reveal>
     </SectionWrapper>
   );
 }
