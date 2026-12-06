@@ -31,7 +31,7 @@ export default function Facilities() {
           delay={facilities.length * staggerDelay}
           className="relative sm:col-span-2"
         >
-          <CourtRally className="mx-auto block h-auto w-full max-w-xl lg:absolute lg:inset-0 lg:h-full lg:max-w-none" />
+          <CourtRally className="mx-auto block h-auto w-full max-w-xl lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-14 lg:h-[calc(100%-3.5rem)] lg:max-w-none" />
         </Reveal>
       </div>
     </SectionWrapper>
