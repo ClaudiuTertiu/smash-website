@@ -2,6 +2,7 @@
 
 import SectionWrapper from "./SectionWrapper";
 import ContactForm from "./ContactForm";
+import Reveal from "./Reveal";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const ADDRESS = "Bd. București nr. 16A, Focșani, Vrancea";
@@ -14,7 +15,7 @@ export default function Contact() {
   return (
     <SectionWrapper id="contact" title="Contact">
       <div className="grid gap-12 lg:grid-cols-2">
-        <div className="space-y-8">
+        <Reveal className="space-y-8">
           <div>
             <h3 className="font-display text-lg font-semibold text-white mb-4">Informații contact</h3>
             <ul className="space-y-4">
@@ -37,9 +38,9 @@ export default function Contact() {
             <h3 className="font-display text-lg font-semibold text-white mb-6">Trimite-ne un mesaj</h3>
             <ContactForm />
           </div>
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal delay={120}>
           {/* Spacer to push map lower */}
           <div className="hidden lg:block h-16" />
           <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/10">
@@ -53,7 +54,7 @@ export default function Contact() {
               className="h-full w-full"
             />
           </div>
-        </div>
+        </Reveal>
       </div>
     </SectionWrapper>
   );

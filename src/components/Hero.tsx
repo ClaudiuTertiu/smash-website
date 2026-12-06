@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { easeSmooth } from "@/lib/transitions";
+import PadelBall from "./PadelBall";
 
-const BOOK_COURT_URL = "https://playtomic.io";
+const BOOK_COURT_URL = "https://padelrankup.com/clubs/smash-padel-focsani-focsani-romania/ro";
 
 export default function Hero() {
   return (
@@ -25,44 +24,35 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-dark" />
 
         {/* Buttons */}
+        {/* Entrance is a CSS animation, so the buttons show up even before JavaScript runs */}
         <div className="absolute z-10 inset-x-0 bottom-[28%] mx-auto max-w-5xl px-4 text-center">
-          <motion.div
-            initial={{ opacity: 1, y: 0 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.65, ease: easeSmooth }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          >
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href={BOOK_COURT_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-center rounded-xl bg-primary px-8 py-4 text-lg font-semibold text-white shadow-glow transition-all duration-300 hover:bg-primary-400 hover:shadow-glow-lg hover:scale-[1.02]"
+              className="group inline-flex animate-slide-up items-center justify-center rounded-xl bg-primary px-8 py-4 text-lg font-semibold text-white shadow-glow transition-all duration-300 hover:bg-primary-400 hover:shadow-glow-lg hover:scale-[1.02] active:scale-[0.98]"
             >
               Rezervă un teren
             </Link>
             <a
               href="#preturi"
-              className="inline-flex items-center justify-center rounded-xl border border-white/25 bg-white/5 px-8 py-4 text-lg font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:shadow-glow-sm"
+              className="inline-flex animate-slide-up items-center justify-center rounded-xl border border-white/25 bg-white/5 px-8 py-4 text-lg font-semibold text-white backdrop-blur-sm transition-all duration-300 [animation-delay:150ms] [animation-fill-mode:backwards] hover:border-primary hover:bg-primary/5 hover:shadow-glow-sm active:scale-[0.98]"
             >
               Vezi prețurile
             </a>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Scroll indicator */}
+        {/* Scroll indicator: a bouncing ball */}
         <div className="absolute z-10 inset-x-0 bottom-[6%] text-center">
-          <motion.div
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-          >
-            <a href="#despre" className="inline-flex flex-col items-center gap-2 text-gray-400 hover:text-primary transition-colors">
-              <span className="text-xs uppercase tracking-wider">Scroll</span>
-              <svg className="h-6 w-6 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
-            </a>
-          </motion.div>
+          <a href="#despre" className="inline-flex flex-col items-center gap-2 text-gray-400 hover:text-primary transition-colors">
+            <span className="text-xs uppercase tracking-wider">Scroll</span>
+            <span className="relative block h-6 w-6" aria-hidden>
+              <span className="absolute inset-x-1 bottom-0 h-[3px] rounded-full bg-black/70 animate-ball-shadow" />
+              <PadelBall className="absolute left-[5px] top-0 h-3.5 w-3.5 origin-bottom animate-ball-bounce" />
+            </span>
+          </a>
         </div>
       </div>
     </section>

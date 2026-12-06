@@ -48,6 +48,9 @@ const config: Config = {
       animation: {
         "fade-in": "fadeIn 0.6s ease-out",
         "slide-up": "slideUp 0.6s ease-out",
+        "ball-bounce": "ballBounce 1.1s infinite",
+        "ball-shadow": "ballShadow 1.1s ease-in-out infinite",
+        "icon-hop": "iconHop 0.6s ease-out",
       },
       keyframes: {
         fadeIn: {
@@ -57,6 +60,29 @@ const config: Config = {
         slideUp: {
           "0%": { opacity: "0", transform: "translateY(20px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        /* Falls with gravity, squashes on the ground, rises decelerating */
+        ballBounce: {
+          "0%, 100%": {
+            transform: "translateY(0) scale(1)",
+            animationTimingFunction: "cubic-bezier(0.55, 0, 1, 0.45)",
+          },
+          "46%": { transform: "translateY(9px) scale(1)", animationTimingFunction: "linear" },
+          "50%": { transform: "translateY(10px) scale(1.2, 0.75)", animationTimingFunction: "linear" },
+          "54%": {
+            transform: "translateY(9px) scale(1)",
+            animationTimingFunction: "cubic-bezier(0, 0.55, 0.45, 1)",
+          },
+        },
+        ballShadow: {
+          "0%, 100%": { transform: "scaleX(0.5)", opacity: "0.2" },
+          "50%": { transform: "scaleX(1)", opacity: "0.6" },
+        },
+        iconHop: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "30%": { transform: "translateY(-8px)" },
+          "55%": { transform: "translateY(0)" },
+          "75%": { transform: "translateY(-3px)" },
         },
       },
     },

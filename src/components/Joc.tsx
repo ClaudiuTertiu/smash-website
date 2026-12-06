@@ -1,8 +1,7 @@
 "use client";
 
 import SectionWrapper from "./SectionWrapper";
-import { motion } from "framer-motion";
-import { transitionSection, viewportDefault } from "@/lib/transitions";
+import Reveal from "./Reveal";
 
 const VIDEO_EMBED_URL = "https://www.youtube.com/embed/-f1U4r9UeTU";
 
@@ -14,13 +13,7 @@ export default function Joc() {
       subtitle="Cum se joacă padel — vezi regulile în videoclip"
       className="border-t border-white/10 bg-dark"
     >
-      <motion.div
-        initial={transitionSection.initial}
-        whileInView={transitionSection.whileInView}
-        viewport={viewportDefault}
-        transition={transitionSection.transition}
-        className="mx-auto max-w-4xl"
-      >
+      <Reveal className="mx-auto max-w-4xl">
         <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-dark-50">
           {VIDEO_EMBED_URL ? (
             <iframe
@@ -61,7 +54,7 @@ export default function Joc() {
             </div>
           )}
         </div>
-      </motion.div>
+      </Reveal>
     </SectionWrapper>
   );
 }

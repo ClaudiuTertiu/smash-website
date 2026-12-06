@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { transitionItem } from "@/lib/transitions";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -15,8 +13,7 @@ export default function ContactForm() {
   }
 
   return (
-    <motion.form
-      {...transitionItem(0)}
+    <form
       onSubmit={handleSubmit}
       className="space-y-6"
     >
@@ -54,6 +51,6 @@ export default function ContactForm() {
         {status === "idle" && "Trimite mesajul"}
         {status === "error" && "Încearcă din nou"}
       </button>
-    </motion.form>
+    </form>
   );
 }

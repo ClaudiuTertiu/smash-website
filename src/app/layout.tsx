@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
+import MotionProvider from "@/components/MotionProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://smashpadel.ro"),
@@ -42,10 +43,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans min-h-screen bg-[#0B0B0B] text-gray-100 antialiased">
-        <Navbar />
-        {children}
-        <CookieConsentBanner />
-        <Footer />
+        <MotionProvider>
+          <Navbar />
+          {children}
+          <CookieConsentBanner />
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

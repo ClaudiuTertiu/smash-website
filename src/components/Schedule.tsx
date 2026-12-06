@@ -1,8 +1,7 @@
 "use client";
 
 import SectionWrapper from "./SectionWrapper";
-import { motion } from "framer-motion";
-import { transitionItem } from "@/lib/transitions";
+import Reveal from "./Reveal";
 
 const schedule = [
   { days: "Luni – Vineri", hours: "16:00 – 24:00" },
@@ -12,8 +11,8 @@ const schedule = [
 export default function Schedule() {
   return (
     <SectionWrapper id="program" title="Program" subtitle="Orele de deschidere ale clubului">
-      <motion.div
-        {...transitionItem(0)}
+      <Reveal
+        from="scale"
         className="mx-auto max-w-md overflow-hidden rounded-2xl border border-white/10 bg-dark-50/80 shadow-xl"
       >
         <div className="border-b border-white/10 bg-primary/10 px-6 py-4">
@@ -29,7 +28,7 @@ export default function Schedule() {
             </li>
           ))}
         </ul>
-      </motion.div>
+      </Reveal>
     </SectionWrapper>
   );
 }

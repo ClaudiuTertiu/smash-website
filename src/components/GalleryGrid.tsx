@@ -3,7 +3,8 @@
 import { useState, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { transitionStagger, viewportDefault } from "@/lib/transitions";
+import Reveal from "./Reveal";
+import { staggerDelay } from "@/lib/transitions";
 
 const galleryImages = [
   { src: "/gallery-1.png", alt: "Jucător pe terenul de padel" },
@@ -24,15 +25,16 @@ export default function GalleryGrid() {
           /* gallery-1 (stânga) și gallery-5 (dreapta) la fel de înalte – span 2 rânduri */
           const tall = i === 0 || i === 2;
           return (
-          <motion.button
+          <Reveal
             key={`${img.src}-${i}`}
+            from="scale"
+            delay={i * staggerDelay}
+            className={tall ? "row-span-2" : ""}
+          >
+          <button
             type="button"
-            initial={{ opacity: 1, y: 0, scale: 1 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={viewportDefault}
-            transition={transitionStagger(i).transition}
             onClick={() => open(i)}
-            className={`group relative overflow-hidden rounded-xl border border-white/10 focus:outline-none focus:ring-2 focus:ring-primary ${tall ? "row-span-2" : ""}`}
+            className="group relative block h-full w-full overflow-hidden rounded-xl border border-white/10 transition-colors duration-300 hover:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <Image
               src={img.src}
@@ -49,7 +51,8 @@ export default function GalleryGrid() {
                 </svg>
               </span>
             </div>
-          </motion.button>
+          </button>
+          </Reveal>
           );
         })}
       </div>

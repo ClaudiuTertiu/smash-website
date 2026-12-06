@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import ScrollProgress from "./ScrollProgress";
 
 const navLinks = [
   { href: "#despre", label: "Despre" },
@@ -16,13 +17,36 @@ const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
-const BOOK_COURT_URL = "https://playtomic.io";
+const BOOK_COURT_URL = "https://padelrankup.com/clubs/smash-padel-focsani-focsani-romania/ro";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
+
+  /* Highlight the link of the section currently crossing the middle of the screen */
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.getElementById(link.href.slice(1)))
+      .filter((section) => section !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const href = `#${entry.target.id}`;
+          if (entry.isIntersecting) setActiveHref(href);
+          else setActiveHref((current) => (current === href ? null : current));
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <motion.header
+      layoutRoot
       initial={{ y: 0, opacity: 1 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4 }}
@@ -53,9 +77,16 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-lg px-4 py-1.5 text-lg font-medium text-gray-300 transition-colors hover:text-primary hover:bg-white/5"
+              className={`relative rounded-lg px-4 py-1.5 text-lg font-medium transition-colors hover:text-primary hover:bg-white/5 ${activeHref === link.href ? "text-white" : "text-gray-300"}`}
             >
               {link.label}
+              {activeHref === link.href && (
+                <motion.span
+                  layoutId="nav-active"
+                  className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-primary shadow-glow-sm"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              )}
             </Link>
           ))}
           <a
@@ -99,7 +130,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-4 py-3 text-gray-300 hover:bg-white/5 hover:text-primary"
+                  className={`rounded-lg px-4 py-3 hover:bg-white/5 hover:text-primary ${activeHref === link.href ? "text-primary" : "text-gray-300"}`}
                 >
                   {link.label}
                 </Link>
@@ -116,6 +147,8 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <ScrollProgress />
     </motion.header>
   );
 }

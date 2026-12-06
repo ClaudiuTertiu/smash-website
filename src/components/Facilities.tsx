@@ -2,6 +2,9 @@
 
 import SectionWrapper from "./SectionWrapper";
 import FacilityCard from "./FacilityCard";
+import Reveal from "./Reveal";
+import CourtRally from "./CourtRally";
+import { staggerDelay } from "@/lib/transitions";
 import {
   Building2, Moon, Shirt, Car, Sofa, Sparkles,
 } from "lucide-react";
@@ -23,6 +26,13 @@ export default function Facilities() {
         {facilities.map((f, i) => (
           <FacilityCard key={f.title} index={i} {...f} />
         ))}
+        {/* On large screens the court fills the two grid cells left free by the six cards */}
+        <Reveal
+          delay={facilities.length * staggerDelay}
+          className="relative sm:col-span-2"
+        >
+          <CourtRally className="mx-auto block h-auto w-full max-w-xl lg:absolute lg:inset-0 lg:h-full lg:max-w-none" />
+        </Reveal>
       </div>
     </SectionWrapper>
   );

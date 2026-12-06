@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { transitionSection, viewportDefault } from "@/lib/transitions";
+import Reveal from "./Reveal";
+import HeadingAccent from "./HeadingAccent";
 
 interface SectionWrapperProps {
   id?: string;
@@ -27,24 +27,21 @@ export default function SectionWrapper({
     >
       <div className={noPadding ? "" : "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"}>
         {(title || subtitle) && (
-          <motion.div
-            initial={transitionSection.initial}
-            whileInView={transitionSection.whileInView}
-            viewport={viewportDefault}
-            transition={transitionSection.transition}
-            className="text-center mb-12 sm:mb-16"
-          >
+          <Reveal className="text-center mb-12 sm:mb-16">
             {title && (
-              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
-                {title}
-              </h2>
+              <>
+                <h2 className="font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+                  {title}
+                </h2>
+                <HeadingAccent className="mx-auto mt-4" />
+              </>
             )}
             {subtitle && (
               <p className="mt-4 max-w-2xl mx-auto text-gray-400 text-lg">
                 {subtitle}
               </p>
             )}
-          </motion.div>
+          </Reveal>
         )}
         {children}
       </div>

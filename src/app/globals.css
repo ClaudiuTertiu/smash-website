@@ -14,6 +14,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Scroll-linked animations measure element offsets against the page */
+  position: relative;
 }
 
 body {
@@ -45,4 +47,45 @@ body {
 /* Focus ring for accessibility */
 *:focus-visible {
   @apply outline-2 outline-offset-2 outline-primary;
+}
+
+@layer components {
+  /* Red glow that follows the pointer over a card (see SpotlightCard) */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(204, 10, 30, 0.2),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
