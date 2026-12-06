@@ -5,13 +5,13 @@ import PricingCard from "./PricingCard";
 
 const pricing = [
   {
-    lines: ["Luni - Vineri (14:00 - 18:00)"],
-    price: 110,
+    lines: ["Luni - Vineri (16:00 - 18:00)"],
+    price: 100,
     period: "oră",
   },
   {
-    lines: ["Luni - Vineri (18:00 - 22:00)", "Sâmbătă - Duminică (09:00 - 22:00)"],
-    price: 130,
+    lines: ["Luni - Vineri (18:00 - 24:00)", "Sâmbătă - Duminică (09:00 - 24:00)"],
+    price: 120,
     period: "oră",
   },
 ];
