@@ -24,7 +24,13 @@ export default function Facilities() {
     <SectionWrapper id="facilitati" title="Facilități" subtitle="Tot ce ai nevoie pentru o experiență de joc de top">
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {facilities.map((f, i) => (
-          <FacilityCard key={f.title} index={i} {...f} />
+          <FacilityCard
+            key={f.title}
+            index={i}
+            /* Second row: empty | lounge | echipament | empty */
+            className={i === 4 ? "lg:col-start-2" : undefined}
+            {...f}
+          />
         ))}
       </div>
       {/* Own row under the facility cards, so it is not side-by-side with them on laptop */}
